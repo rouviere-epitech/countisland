@@ -40,7 +40,5 @@ int count_island(char **world)
             compteur = check(world, compteur, i, j);
         }
     }
-    my_put_nbr(compteur - 1);
-    my_putchar('\n');
-    return compteur - 1;
+    return compteur;
 }
