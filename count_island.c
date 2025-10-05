@@ -11,7 +11,7 @@
 int replace(char **world, int compteur, int i, int j)
 {
     if (j < 0 || world[j] == NULL || i < 0 || world[j][i] == '\0') {
-        return 0;
+        return 84;
     } else if (world[j][i] == 'X') {
         world[j][i] = compteur + '0';
         replace(world, compteur, i + 1, j);
@@ -39,6 +39,10 @@ int count_island(char **world)
         for (int i = 0; world[j][i] != '\0'; i++) {
             compteur = check(world, compteur, i, j);
         }
+    }
+    if (compteur > 10) {
+        my_putstr("Error\n");
+        return 0;
     }
     return compteur;
 }
